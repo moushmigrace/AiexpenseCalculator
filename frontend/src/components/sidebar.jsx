@@ -38,7 +38,7 @@ const Sidebar = () => {
             className={`sidebar-link ${location.pathname === link.path ? 'active' : ''}`}
           >
             <Link to={link.path} className="link-content">
-              <span className="icon">{link.icon}</span>
+              <span className="iconn">{link.icon}</span>
               {isOpen && <span className="label">{link.name}</span>}
             </Link>
           </li>

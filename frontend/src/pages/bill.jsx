@@ -21,6 +21,7 @@ export default function Bill() {
 
   const originalFileRef = useRef(null);
 
+
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
     setFile(selectedFile);
@@ -154,15 +155,19 @@ export default function Bill() {
         return;
       }
 
-      const insertData = {
-        receipt: base64String,
-        user_id: user.id,
-        vendor: extractedData.vendor,
-        amount: extractedData.amount,
-        expense_date: extractedData.expense_date,
-        category: extractedData.category,
-        receipt_hash: receiptHash, // store hash in DB
-      };
+     const mimeType = originalFileRef.current.type; // get MIME type from file input
+
+const insertData = {
+  receipt: base64String,
+  receipt_mime: mimeType,  // save MIME type
+  user_id: user.id,
+  vendor: extractedData.vendor,
+  amount: extractedData.amount,
+  expense_date: extractedData.expense_date,
+  category: extractedData.category,
+  receipt_hash: receiptHash,
+};
+
 
       const { data, error: supabaseError } = await supabase
         .from('expenses')
