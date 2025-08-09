@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill OCR Extractor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-lg">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">Upload Bill Image</h1>
+        <form action="/upload" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <label class="block">
+                <span class="sr-only">Choose a bill image</span>
+                <input type="file" name="bill_image" required class="block w-full text-sm text-gray-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-indigo-50 file:text-indigo-700
+                    hover:file:bg-indigo-100" />
+            </label>
+            <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-full text-lg font-semibold hover:bg-indigo-700 transition duration-300 shadow-md">
+                Upload and Extract
+            </button>
+        </form>
+        {% if extracted %}
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Extracted Details:</h2>
+                <ul class="space-y-3 text-gray-700">
+                    <li class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <strong class="font-medium text-gray-900">Vendor:</strong>
+                        <span>{{ extracted.vendor }}</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <strong class="font-medium text-gray-900">Amount:</strong>
+                        <span>{{ extracted.amount }}</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <strong class="font-medium text-gray-900">Date:</strong>
+                        <span>{{ extracted.date }}</span>
+                    </li>
+                    <li class="flex justify-between items-center bg-gray-50 p-3 rounded-lg">
+                        <strong class="font-medium text-gray-900">Category:</strong>
+                        <span>{{ extracted.category }}</span>
+                    </li>
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

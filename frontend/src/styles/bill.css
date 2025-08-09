@@ -1,0 +1,274 @@
+/* --- Root Variables for Theming --- */
+:root {
+    --primary-color: #4a90e2;
+    --secondary-color: #6c757d;
+    --danger-color: #dc3545;
+    --success-color: #28a745;
+    --card-background: #ffffff;
+    --input-background: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-color: #343a40;
+    --text-color-secondary: #6c757d;
+    --hover-primary-color: #357bd8;
+    --error-background: #f8d7da;
+    --error-text: #721c24;
+    --success-background: #d4edda;
+    --success-text: #155724;
+  }
+  
+  /* --- General Bill Layout --- */
+  .bill-container {
+
+    display: flex;
+  }
+  
+  .dashboard-main {
+    flex-grow: 1;
+    margin-left: 16rem; /* matches sidebar width when expanded */
+    min-height: 100vh;
+    background-color: #f9fafb;
+  }
+  
+  .dashboard-content {
+    margin-top: 30px;
+    padding: 2rem;
+  }
+  
+  .bill-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+  }
+  
+  /* --- Bill Form and File Input --- */
+  .bill-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+  }
+  
+  .file-input-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    background-color: var(--input-background);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .file-input-label:hover {
+    border-color: var(--primary-color);
+    background-color: #e9ecef;
+  }
+  
+  .file-input {
+    display: none;
+  }
+  
+  .file-input-text {
+    color: var(--text-color-secondary);
+    font-weight: 500;
+    text-align: center;
+  }
+  
+  .uploade-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .uploade-btn:hover {
+    background-color: var(--hover-primary-color);
+  }
+  
+  .uploade-btn:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+  }
+  
+  .uploade-icon {
+    font-size: 1.25rem;
+  }
+  
+  /* --- Feedback Messages --- */
+  .error-message {
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: var(--error-background);
+    color: var(--error-text);
+    border: 1px solid #f5c6cb;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  
+  .success-message {
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: var(--success-background);
+    color: var(--success-text);
+    border: 1px solid #c3e6cb;
+    font-weight: 600;
+    margin-top: 1rem;
+  }
+  
+  /* --- Extracted Details Card --- */
+  .extracted-details-container {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+  }
+  
+  .extracted-details-container h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .extracted-details-container label {
+    font-weight: 500;
+    color: var(--text-color-secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  
+  .extracted-details-container input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--input-background);
+    color: var(--text-color);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .extracted-details-container input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+    outline: none;
+  }
+  
+  .save-btn {
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .save-btn:hover {
+    background-color: #218838;
+  }
+  
+  .save-btn:disabled {
+    background-color: var(--secondary-color);
+    cursor: not-allowed;
+  }
+  
+  /* --- Image Preview Section --- */
+  .image-preview-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: 10px;
+    background-color: var(--input-background);
+    max-height: 450px;
+    overflow: hidden;
+  }
+  
+  .image-preview {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  
+  /* --- Responsive Design --- */
+  @media (max-width: 768px) {
+    .sidebar.expanded {
+      width: 280px;
+
+    }
+  
+    .sidebar.collapsed {
+      width: 80px;
+    }
+  
+   
+  }
+ 
+/* Default (expanded sidebar) */
+.sidebar.expanded + .bill-main {
+  margin-left: 15rem; /* 256px */
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed + .bill-main {
+  margin-left: 5rem; /* 80px */
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .sidebar.expanded + .bill-main {
+    margin-left: 280px;
+  }
+  .navbar{
+
+  }
+
+  .sidebar.collapsed + .bill-main {
+    margin-left: 80px;
+  }
+}
+
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 220px;
+    }
+  
+    .bill-content {
+      margin-left: 220px;
+    }
+  
+    .sidebar.collapsed {
+      width: 60px;
+    }
+  
+    .bill-content.sidebar-collapsed {
+      margin-left: 60px;
+    }
+  }
