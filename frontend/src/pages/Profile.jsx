@@ -167,13 +167,33 @@ export default function Profile() {
     }
   };
 
+  
   const handleDeleteAccount = async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    await supabase.from('profiles').delete().eq('user_id', user.id);
-    await supabase.auth.signOut();
-    navigate('/login');
+    try {
+      const { data: { user }, error: getUserError } = await supabase.auth.getUser();
+      if (getUserError) throw getUserError;
+      if (!user) {
+        console.error('No user logged in');
+        return;
+      }
+  
+      const { error: deleteError } = await supabase
+        .from('profiles')
+        .delete()
+        .eq('user_id', user.id);
+  
+      if (deleteError) throw deleteError;
+  
+      const { error: signOutError } = await supabase.auth.signOut();
+      if (signOutError) throw signOutError;
+  
+      navigate('/signupp');
+  
+    } catch (err) {
+      console.error('Error deleting account:', err.message);
+    }
   };
-
+  
   
 
   return (
