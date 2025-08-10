@@ -178,8 +178,8 @@
   
   /* Forgot Password */
   .forgot-password {
-    display: flex;
-    justify-content: flex-end;
+    color:#f3f4f6;
+    
   }
   
   .forgot-link {
@@ -388,3 +388,31 @@
     justify-content: center;
 
   }
+
+  .forgot-password {
+   
+    margin-left: 180px;
+  }
+  
+  .forgot-link {
+    background: none;
+    border: none;
+    color: #6a0dad; /* purple shade */
+    font-size: 0.9rem;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    transition: color 0.2s ease;
+    
+  }
+  
+  .forgot-link:hover {
+    color: #4b0082; /* darker purple on hover */
+  }
+  
+  .forgot-link:focus {
+    outline: none;
+    text-decoration: none;
+    color: #4b0082;
+  }
+  

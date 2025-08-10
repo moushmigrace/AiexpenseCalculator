@@ -6,6 +6,7 @@ import Loginp from './pages/Loginp';
 import Analytics from './pages/Analytics';
 import Profile from './pages/Profile';
 import Bill from './pages/bill';
+import NewPassword from './pages/newpassword';
 import { Routes, Route } from 'react-router-dom';
 
 export default function App() {
@@ -20,6 +21,8 @@ export default function App() {
       <Route path="/analytics" element={<Analytics />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="/bill" element={<Bill/>} />
+      <Route path="/bill" element={<Bill/>} />
+      <Route path="/new-password" element={<NewPassword/>} />
       
     </Routes>
   );
