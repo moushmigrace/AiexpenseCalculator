@@ -82,6 +82,11 @@ export default function Dashboard() {
   const [allVendors, setAllVendors] = useState([]);
   const [loading, setLoading] = useState(false);
 
+  // State for enlarged image modal
+  const [imageModalOpen, setImageModalOpen] = useState(false);
+  const [imageModalSrc, setImageModalSrc] = useState(null);
+  const [imageModalAlt, setImageModalAlt] = useState('');
+
   const monthYearValue = filters.year && filters.month
     ? `${filters.year}-${filters.month.padStart(2, '0')}`
     : '';
@@ -230,6 +235,13 @@ export default function Dashboard() {
     }
   };
 
+  // Function to open image modal
+  function openImageModal(src, alt = 'Receipt Image') {
+    setImageModalSrc(src);
+    setImageModalAlt(alt);
+    setImageModalOpen(true);
+  }
+
   return (
     <div className="dashboard-container">
       <Sidebar />
@@ -327,7 +339,8 @@ export default function Dashboard() {
                           <img
                             src={`data:${exp.receipt_mime};base64,${exp.receipt}`}
                             alt="Receipt"
-                            style={{ height: 50, borderRadius: 4 }}
+                            style={{ height: 50, borderRadius: 4, cursor: 'pointer' }}
+                            onClick={() => openImageModal(`data:${exp.receipt_mime};base64,${exp.receipt}`, 'Receipt Image')}
                           />
                         ) : (
                           'No receipt'
@@ -350,6 +363,7 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {/* Edit Expense Modal */}
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={() => setModalIsOpen(false)}
@@ -357,43 +371,115 @@ export default function Dashboard() {
         className="edit-modal"
       >
         <h2>Edit Expense</h2>
-        <div className="modal-fields">
-          <input
-            type="date"
-            value={formData.expense_date}
-            onChange={e => setFormData(fd => ({ ...fd, expense_date: e.target.value }))}
-          />
-          <input
-            type="text"
-            placeholder="Category"
-            value={formData.category}
-            onChange={e => setFormData(fd => ({ ...fd, category: e.target.value }))}
-          />
-          <input
-            type="text"
-            placeholder="Vendor"
-            value={formData.vendor}
-            onChange={e => setFormData(fd => ({ ...fd, vendor: e.target.value }))}
-          />
-          <input
-            type="number"
-            placeholder="Amount"
-            value={formData.amount}
-            onChange={e => setFormData(fd => ({ ...fd, amount: e.target.value }))}
-          />
+        <div
+          style={{
+            display: 'flex',
+            gap: '20px',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+          }}
+        >
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <input
+              type="date"
+              value={formData.expense_date}
+              onChange={e => setFormData(fd => ({ ...fd, expense_date: e.target.value }))}
+              style={{ display: 'block', marginBottom: 10, width: '100%' }}
+            />
+            <input
+              type="text"
+              placeholder="Category"
+              value={formData.category}
+              onChange={e => setFormData(fd => ({ ...fd, category: e.target.value }))}
+              style={{ display: 'block', marginBottom: 10, width: '100%' }}
+            />
+            <input
+              type="text"
+              placeholder="Vendor"
+              value={formData.vendor}
+              onChange={e => setFormData(fd => ({ ...fd, vendor: e.target.value }))}
+              style={{ display: 'block', marginBottom: 10, width: '100%' }}
+            />
+            <input
+              type="number"
+              placeholder="Amount"
+              value={formData.amount}
+              onChange={e => setFormData(fd => ({ ...fd, amount: e.target.value }))}
+              style={{ display: 'block', marginBottom: 10, width: '100%' }}
+            />
+          </div>
 
           {formData.receipt && (
-            <div style={{ marginTop: 15, textAlign: 'center' }}>
+            <div
+              style={{
+                flex: '0 0 60%',
+                maxWidth: '600px',
+                textAlign: 'center',
+                border: '1px solid #ccc',
+                borderRadius: 8,
+                padding: 10,
+                boxSizing: 'border-box',
+                marginTop: 15,
+              }}
+            >
               <h4>Bill Receipt</h4>
               <img
                 src={`data:${formData.receipt_mime || 'image/png'};base64,${formData.receipt}`}
                 alt="Receipt"
-                style={{ maxWidth: '100%', maxHeight: 300, borderRadius: 8, border: '1px solid #ccc' }}
+                style={{ width: '100%', height: 'auto', borderRadius: 8 }}
               />
             </div>
           )}
         </div>
-        <button onClick={handleUpdate} className="modal-update-btn">Update</button>
+
+        <button onClick={handleUpdate} className="modal-update-btn" style={{ marginTop: 20 }}>
+          Update
+        </button>
+      </Modal>
+
+      {/* Enlarged Image Modal */}
+      <Modal
+        isOpen={imageModalOpen}
+        onRequestClose={() => setImageModalOpen(false)}
+        contentLabel="Enlarged Receipt Image"
+        className="image-modal"
+        style={{
+          content: {
+            maxWidth: '90vw',
+            maxHeight: '90vh',
+            margin: 'auto',
+            padding: '10px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+          },
+        }}
+      >
+        <button
+          onClick={() => setImageModalOpen(false)}
+          style={{
+            alignSelf: 'flex-end',
+            marginBottom: '10px',
+            fontSize: '1.5rem',
+            cursor: 'pointer',
+            background: 'transparent',
+            border: 'none',
+          }}
+          aria-label="Close Image Modal"
+        >
+          &times;
+        </button>
+        <img
+          src={imageModalSrc}
+          alt={imageModalAlt}
+          style={{
+            maxWidth: '100%',
+            maxHeight: '80vh',
+            borderRadius: '8px',
+            boxShadow: '0 0 10px rgba(0,0,0,0.3)',
+          }}
+        />
       </Modal>
     </div>
   );

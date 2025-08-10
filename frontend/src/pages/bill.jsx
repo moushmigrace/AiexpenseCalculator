@@ -19,8 +19,11 @@ export default function Bill() {
   const [error, setError] = useState(null);
   const [successMessage, setSuccessMessage] = useState(null);
 
-  const originalFileRef = useRef(null);
+  // State to hold saved receipt image data for preview
+  const [savedReceiptBase64, setSavedReceiptBase64] = useState(null);
+  const [savedReceiptMime, setSavedReceiptMime] = useState(null);
 
+  const originalFileRef = useRef(null);
 
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
@@ -28,6 +31,8 @@ export default function Bill() {
     originalFileRef.current = selectedFile;
     setError(null);
     setSuccessMessage(null);
+    setSavedReceiptBase64(null);
+    setSavedReceiptMime(null);
 
     if (selectedFile) {
       const reader = new FileReader();
@@ -66,7 +71,7 @@ export default function Bill() {
 
     setLoading(true);
     try {
-      const user = await getCurrentUser();
+      await getCurrentUser();
 
       const formData = new FormData();
       formData.append('file', file);
@@ -129,7 +134,6 @@ export default function Bill() {
         const reader = new FileReader();
         reader.onload = () => {
           const base64Data = reader.result.split(',')[1];
-          
           resolve(base64Data);
         };
         reader.onerror = reject;
@@ -155,27 +159,41 @@ export default function Bill() {
         return;
       }
 
-     const mimeType = originalFileRef.current.type; // get MIME type from file input
+      const mimeType = originalFileRef.current.type; // get MIME type from file input
 
-const insertData = {
-  receipt: base64String,
-  receipt_mime: mimeType,  // save MIME type
-  user_id: user.id,
-  vendor: extractedData.vendor,
-  amount: extractedData.amount,
-  expense_date: extractedData.expense_date,
-  category: extractedData.category,
-  receipt_hash: receiptHash,
-};
+      const insertData = {
+        receipt: base64String,
+        receipt_mime: mimeType, // save MIME type
+        user_id: user.id,
+        vendor: extractedData.vendor,
+        amount: extractedData.amount,
+        expense_date: extractedData.expense_date,
+        category: extractedData.category,
+        receipt_hash: receiptHash,
+      };
 
-
-      const { data, error: supabaseError } = await supabase
+      const { error: supabaseError } = await supabase
         .from('expenses')
         .insert([insertData]);
 
       if (supabaseError) throw supabaseError;
 
       setSuccessMessage('Expense saved successfully!');
+
+      // Clear file & extracted data after save
+      setFile(null);
+      setImagePreviewUrl(null);
+      setExtractedData({
+        vendor: '',
+        amount: '',
+        expense_date: '',
+        category: '',
+      });
+      originalFileRef.current = null;
+
+      // Show saved image preview
+      setSavedReceiptBase64(base64String);
+      setSavedReceiptMime(mimeType);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -280,15 +298,15 @@ const insertData = {
           </div>
 
           {/* Right side: Image preview */}
-          {imagePreviewUrl && (
+          {(imagePreviewUrl || savedReceiptBase64) && (
             <div
               style={{
                 flex: 1,
                 border: '1px solid #ccc',
                 padding: 20,
                 borderRadius: 8,
-                marginRight:20,
-                marginTop:100,
+                marginRight: 20,
+                marginTop: 100,
                 maxHeight: 450,
                 display: 'flex',
                 justifyContent: 'center',
@@ -296,7 +314,11 @@ const insertData = {
               }}
             >
               <img
-                src={imagePreviewUrl}
+                src={
+                  imagePreviewUrl
+                    ? imagePreviewUrl
+                    : `data:${savedReceiptMime};base64,${savedReceiptBase64}`
+                }
                 alt="Bill Preview"
                 style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
               />
