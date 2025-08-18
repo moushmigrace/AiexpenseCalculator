@@ -7,6 +7,7 @@ import Analytics from './pages/Analytics';
 import Profile from './pages/Profile';
 import Bill from './pages/bill';
 import NewPassword from './pages/newpassword';
+import Aichat from './pages/Aichat';
 import { Routes, Route } from 'react-router-dom';
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
       <Route path="/bill" element={<Bill/>} />
       <Route path="/bill" element={<Bill/>} />
       <Route path="/new-password" element={<NewPassword/>} />
+      <Route path="/aichat" element={<Aichat/>} />
       
     </Routes>
   );

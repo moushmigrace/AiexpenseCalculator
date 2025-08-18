@@ -19,7 +19,7 @@ const Sidebar = () => {
     { name: 'Dashboard', path: '/dashboard', icon: <FaTachometerAlt /> },
     { name: 'Analytics', path: '/analytics', icon: <FaChartBar /> },
     { name: 'Profile', path: '/profile', icon: <FaUser /> },
-    { name: 'AI Guide', path: '/aiguide', icon: <FaRobot /> }
+    { name: 'AI Guide', path: '/aichat', icon: <FaRobot /> }
   ];
 
   return (
