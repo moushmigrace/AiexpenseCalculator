@@ -10,6 +10,7 @@ import NewPassword from './pages/newpassword';
 import Aichat from './pages/Aichat';
 import { Routes, Route } from 'react-router-dom';
 
+
 export default function App() {
   return (
     <Routes>

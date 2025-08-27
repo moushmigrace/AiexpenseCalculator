@@ -20,18 +20,31 @@
   margin-bottom: 1rem;
 }
 
+
+.expense-table-wrapper {
+  max-height: 400px; /* visible height */
+  overflow-y: auto; /* scroll bar only for rows */
+}
+
 .expense-table {
   width: 100%;
   border-collapse: collapse;
-  border: 1px solid #d1d5db;
-  background-color: white;
+  table-layout: fixed;
+}
+
+/* Keep table header fixed */
+.expense-table thead {
+  position: sticky;
+  top: 0;
+  background-color: #e5e7eb; /* same as your header bg */
+  z-index: -;
 }
 
 .expense-table th,
 .expense-table td {
-  padding: 0.75rem 1rem;
-  border-top: 1px solid #d1d5db;
+  padding: 12px;
   text-align: left;
+  border-bottom: 1px solid #ddd;
 }
 
 .expense-table thead tr {
@@ -99,60 +112,7 @@
 
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
-  .sidebar.expanded {
-    width: 280px;
 
-  }
-
-  .sidebar.collapsed {
-    width: 80px;
-  }
-
- 
-}
-
-/* Default (expanded sidebar) */
-.sidebar.expanded + .dashboard-main {
-margin-left: 15rem; /* 256px */
-}
-
-/* Collapsed sidebar */
-.sidebar.collapsed + .dashboard-main {
-margin-left: 5rem; /* 80px */
-}
-
-/* Responsive for smaller screens */
-@media (max-width: 768px) {
-.sidebar.expanded + .dashboard-main {
-  margin-left: 280px;
-}
-.navbar{
-
-}
-
-.sidebar.collapsed + .dashboard-main {
-  margin-left: 80px;
-}
-}
-
-@media (max-width: 768px) {
-  .sidebar {
-    width: 220px;
-  }
-
-  .main-content {
-    margin-left: 220px;
-  }
-
-  .sidebar.collapsed {
-    width: 60px;
-  }
-
-  .main-content.sidebar-collapsed {
-    margin-left: 60px;
-  }
-}
 
 .filters {
   display: flex;

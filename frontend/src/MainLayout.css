@@ -1,0 +1,149 @@
+/* src/layouts/MainLayout.css */
+.main-layout {
+    min-height: 100vh;
+    background-color: #f8fafc;
+  }
+  
+  .main-content {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 1rem;
+    min-height: calc(100vh - 80px);
+    margin-top: 80px; /* Height of navbar */
+  }
+  
+  /* Desktop - Sidebar expanded */
+  .main-content.sidebar-expanded {
+    margin-left: 240px;
+    padding: 1.5rem 2rem;
+  }
+  
+  /* Desktop - Sidebar collapsed */
+  .main-content.sidebar-collapsed {
+    margin-left: 70px;
+    padding: 1.5rem 2rem;
+  }
+  
+  /* Mobile - No sidebar margin */
+  .main-content.mobile {
+    margin-left: 0;
+    padding: 1rem;
+    margin-top: 70px; /* Smaller navbar on mobile */
+  }
+  
+  /* Content animations */
+  .main-content > * {
+    animation: fadeInUp 0.4s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Mobile First - Extra Small devices (phones, 576px and down) */
+  @media (max-width: 575.98px) {
+    .main-content {
+      padding: 0.75rem;
+      margin-top: 60px;
+      margin-left: 0 !important;
+    }
+  }
+  
+  /* Small devices (landscape phones, 576px and up) */
+  @media (min-width: 576px) and (max-width: 767.98px) {
+    .main-content {
+      padding: 1rem;
+      margin-top: 65px;
+      margin-left: 0 !important;
+    }
+  }
+  
+  /* Medium devices (tablets, 768px and up) */
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .main-content {
+      padding: 1.25rem 1.5rem;
+      margin-top: 70px;
+    }
+    
+    .main-content.sidebar-expanded {
+      margin-left: 224px; /* 14rem */
+    }
+    
+    .main-content.sidebar-collapsed {
+      margin-left: 72px; /* 4.5rem */
+    }
+  }
+  
+  /* Large devices (desktops, 992px and up) */
+  @media (min-width: 992px) and (max-width: 1199.98px) {
+    .main-content {
+      padding: 1.5rem 1.75rem;
+      margin-top: 75px;
+    }
+  }
+  
+  /* Extra large devices (large desktops, 1200px and up) */
+  @media (min-width: 1200px) {
+    .main-content {
+      padding: 1.75rem 2rem;
+      margin-top: 80px;
+    }
+  }
+  
+  /* High resolution displays */
+  @media (min-width: 1400px) {
+    .main-content {
+      padding: 2rem 2.5rem;
+      margin-top: 85px;
+    }
+    
+    .main-content.sidebar-expanded {
+      margin-left: 256px; /* 16rem */
+    }
+  }
+  
+  /* Smooth scrolling for content */
+  .main-content {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+  
+  /* Loading states */
+  .main-content.loading {
+    position: relative;
+  }
+  
+  .main-content.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #7e22ce, transparent);
+    animation: loading 1.5s infinite;
+  }
+  
+  @keyframes loading {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  
+  /* Print styles */
+  @media print {
+    .main-content {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: white !important;
+    }
+  }
